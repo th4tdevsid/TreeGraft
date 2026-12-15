@@ -19,6 +19,7 @@ export enum AppError {
 export interface CommitAuthor {
   name: string;
   email: string;
+  /** Unix time in seconds. */
   timestamp: number;
 }
 
@@ -31,9 +32,24 @@ export interface Commit {
 }
 
 export interface Branch {
+  /** Branch name without the remote prefix, e.g. "main". */
   name: string;
   current: boolean;
+  /** Remote name for remote-tracking branches, e.g. "origin"; null if local. */
   remote: string | null;
+  /** The commit the branch points at. */
+  oid: string;
+}
+
+export interface LogOptions {
+  /** Include every branch and remote-tracking branch (git log --all). */
+  all?: boolean;
+  /** Start from this branch, tag or commit instead of HEAD. */
+  ref?: string;
+  /** Maximum number of commits to return. */
+  limit?: number;
+  /** Number of commits to skip, for paging. */
+  skip?: number;
 }
 
 export type FileChangeStatus =
