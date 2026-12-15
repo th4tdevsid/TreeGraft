@@ -4,6 +4,13 @@ import electron from 'vite-plugin-electron';
 import renderer from 'vite-plugin-electron-renderer';
 import { resolve } from 'path';
 
+const alias = {
+  '@core': resolve(__dirname, 'src/core'),
+  '@ui': resolve(__dirname, 'src/ui'),
+  '@ipc': resolve(__dirname, 'src/ipc'),
+  '@config': resolve(__dirname, 'src/config'),
+};
+
 export default defineConfig({
   plugins: [
     react(),
@@ -15,10 +22,13 @@ export default defineConfig({
           options.startup();
         },
         vite: {
+          resolve: { alias },
           build: {
             outDir: 'dist-electron/main',
             rollupOptions: {
-              external: ['electron'],
+              // dugite locates its bundled git binary relative to its own
+              // files, so it must stay in node_modules, not be bundled.
+              external: ['electron', 'dugite'],
             },
           },
         },
@@ -30,6 +40,7 @@ export default defineConfig({
           options.reload();
         },
         vite: {
+          resolve: { alias },
           build: {
             outDir: 'dist-electron/ipc',
             rollupOptions: {
@@ -42,12 +53,7 @@ export default defineConfig({
     renderer(),
   ],
   resolve: {
-    alias: {
-      '@core': resolve(__dirname, 'src/core'),
-      '@ui': resolve(__dirname, 'src/ui'),
-      '@ipc': resolve(__dirname, 'src/ipc'),
-      '@config': resolve(__dirname, 'src/config'),
-    },
+    alias,
   },
   build: {
     outDir: 'dist',

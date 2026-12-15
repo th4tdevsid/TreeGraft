@@ -10,6 +10,10 @@ files:
   - dist/**/*
   - dist-electron/**/*
 
+# dugite runs its bundled git binary from disk, so it can't live inside asar.
+asarUnpack:
+  - node_modules/dugite/git/**/*
+
 mac:
   target:
     - target: dmg

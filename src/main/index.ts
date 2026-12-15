@@ -3,6 +3,8 @@ import { app, BrowserWindow, ipcMain, dialog } from "electron";
 import fs from "fs/promises";
 import path from "path";
 import type { FileContent, Language } from "@core/interfaces/types";
+import { gitRepo } from "@config/mainEngines";
+import { registerGitHandlers } from "./gitIpc";
 
 // ---------------------------------------------------------------------------
 // Extension → Language mapping (mirrors TreeSitterParser, kept in sync)
@@ -77,6 +79,8 @@ ipcMain.handle("open-file", async (): Promise<FileContent | null> => {
     return null;
   }
 });
+
+registerGitHandlers(ipcMain, gitRepo);
 
 // ---------------------------------------------------------------------------
 // Window lifecycle

@@ -4,11 +4,15 @@ import type {
   Commit,
   FileDiff,
   FileStatus,
+  LogOptions,
   Result,
 } from "./types";
 
 export interface GitRepository {
-  log(repoPath: string): Promise<Result<Commit[], AppError>>;
+  log(
+    repoPath: string,
+    options?: LogOptions,
+  ): Promise<Result<Commit[], AppError>>;
   diff(
     repoPath: string,
     from: string,
